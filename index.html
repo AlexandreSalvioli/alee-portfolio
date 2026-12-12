@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>alee | Portfólio gamer</title>
+<meta name="claude:search" content="Portfólio pessoal de um jogador, todo em preto, com um holofote de luz que segue o cursor e revela o apelido gigante na tela inicial. Mostra os jogos e o rank do jogador e como falar com ele. Parecido com sites de equipes de eSports e de streamers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;
+  --ink:#f2efe9;
+  --dim:#1b1b1d;
+  --mute:#8a8a90;
+  --line:#26262a;
+  --hot:#ff2d6f;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"],:root:not([data-theme="light"]){color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.shapes{position:absolute;right:0;top:0;height:100%;width:min(100%,640px);z-index:0;pointer-events:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px 40px;position:relative;overflow:hidden;--x:50%;--y:45%}
+.hero nav{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:22px;right:22px;display:flex;justify-content:space-between;font-weight:500;font-size:15px}
+.hero nav a{text-decoration:none;color:var(--mute);margin-left:18px}
+.hero nav a:hover{color:var(--ink)}
+.hero nav b{font-weight:600}
+h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(7rem,38vw,26rem);line-height:.82;letter-spacing:-.02em;color:var(--dim);position:relative;user-select:none}
+h1::after{content:attr(data-text);position:absolute;inset:0;color:var(--ink);
+  -webkit-mask-image:radial-gradient(circle 170px at var(--x) var(--y),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
+          mask-image:radial-gradient(circle 170px at var(--x) var(--y),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
+  text-shadow:0 0 40px rgba(255,45,111,.55)}
+.hero p{position:relative;max-width:30ch;margin:22px 0 0;color:var(--mute);font-size:18px}
+.hero p strong{color:var(--ink);font-weight:500}
+
+section{position:relative;padding:88px 22px;border-top:1px solid var(--line);max-width:960px;margin:0 auto}
+#jogos::before{content:"";position:absolute;top:-2px;left:22px;width:72px;height:3px;background:var(--hot)}
+.contact{overflow:hidden}
+.contact::after{content:"";position:absolute;right:-110px;bottom:-110px;width:300px;height:300px;border:2px solid var(--line);border-radius:50%;box-shadow:0 0 0 26px var(--bg),0 0 0 28px var(--line);pointer-events:none}
+.contact>*{position:relative;z-index:1}
+h2{font:900 clamp(2.4rem,9vw,4rem)/1 "Big Shoulders Display",Impact,sans-serif;margin:0 0 36px}
+
+.games{list-style:none;margin:0;padding:0}
+.games li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding-left .25s}
+.games li:hover{padding-left:12px}
+.games li:hover .n{color:var(--hot)}
+.n{font:800 clamp(1.6rem,6vw,2.4rem)/1.1 "Big Shoulders Display",Impact,sans-serif;transition:color .25s}
+.r{align-self:center;font-weight:600;text-align:right}
+.d{grid-column:1/-1;color:var(--mute);font-size:15px}
+
+.wins{display:grid;gap:34px}
+.wins h3{margin:0 0 4px;font-size:19px;font-weight:600}
+.wins p{margin:0;color:var(--mute);max-width:52ch}
+.wins span{color:var(--hot);font-weight:600}
+
+.setup{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+.setup div{padding:18px;border-bottom:1px solid var(--line)}
+.setup div:last-child{border-bottom:0}
+
+.setup small{display:block;color:var(--mute);font-size:14px}
+.setup b{font-weight:600}
+
+.contact a.big{display:inline-block;font:900 clamp(1.2rem,6.8vw,3.6rem)/1.05 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;border-bottom:3px solid var(--hot);padding-bottom:4px;white-space:nowrap}
+.contact a.big:hover{color:var(--hot)}
+.contact p{color:var(--mute);margin:22px 0 0}
+footer{padding:28px 22px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:14px}
+
+.games li{position:relative}
+.games li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+.rv{opacity:0}
+.rv.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.games li.in::after{animation:sweep 1.1s ease-out both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}65%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.corner{position:fixed;width:24px;height:24px;border:2px solid #3a3a40;z-index:5;pointer-events:none}
+.c1{top:calc(12px + env(safe-area-inset-top,0px));left:12px;border-right:0;border-bottom:0}
+.c2{top:calc(12px + env(safe-area-inset-top,0px));right:12px;border-left:0;border-bottom:0}
+.c3{bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;border-right:0;border-top:0}
+.c4{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;border-left:0;border-top:0}
+.streak{position:fixed;top:0;width:3px;height:30vh;z-index:5;pointer-events:none;opacity:0;border-radius:3px;background:linear-gradient(to bottom,transparent,var(--hot),transparent);box-shadow:0 0 18px 2px rgba(255,45,111,.5);will-change:transform,opacity}
+.sl{left:0}.sr{right:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 100% 0%,rgba(255,45,111,.3),transparent 55%)}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:34px;text-align:center}
+.contact .socials p{margin:0;font-size:15px}
+.socials strong{color:var(--ink);font-weight:600;font-size:17px}
+footer .mail{margin:0 0 10px;font-size:13px}
+footer a{color:inherit;text-underline-offset:3px}
+.socials a{text-decoration:none}
+.socials a:hover strong{color:var(--hot)}
+@media (min-width:760px){
+  .hero{padding:32px 48px 56px}.hero nav{left:48px;right:48px}
+  section{padding:120px 48px}
+  .wins{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="topo">
+  <svg class="shapes" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#2e2e33" stroke-width="1.5">
+    <circle cx="290" cy="210" r="140"/>
+    <circle cx="290" cy="210" r="96" stroke-dasharray="4 8"/>
+    <path d="M290 40v340M120 210h340"/>
+    <polygon points="70,120 120,92 170,120 170,176 120,204 70,176"/>
+    <rect x="300" y="470" width="70" height="70" transform="rotate(18 335 505)"/>
+    <path d="M330 640l24-42 24 42z"/>
+    <path d="M20 560L140 440M44 584L164 464M68 608L188 488" stroke="#ff2d6f" stroke-opacity=".55"/>
+  </svg>
+  <nav>
+    <b>alee</b>
+    <span><a href="#jogos">Jogos</a><a href="#setup">Setup</a><a href="#contato">Contato</a></span>
+  </nav>
+  <h1 data-text="ALEE">ALEE</h1>
+  <p><strong>O topo é para quem insiste.</strong> Grão-Mestre no League of Legends e Campeão no Rainbow Six Siege.</p>
+</header>
+
+<section id="jogos">
+  <h2>Onde eu jogo</h2>
+  <ul class="games">
+    <li><span class="n">League of Legends</span><span class="r">Grão-Mestre</span><span class="d">Um dos elos mais altos do servidor.</span></li>
+    <li><span class="n">Counter-Strike 2</span><span class="r">18.000 no Premier</span><span class="d">Entre os 10% melhores jogadores do modo Premier.</span></li>
+    <li><span class="n">Rainbow Six Siege</span><span class="r">Campeão</span><span class="d">O maior elo do jogo.</span></li>
+  </ul>
+</section>
+
+<section id="setup">
+  <h2>Meu setup</h2>
+  <div class="setup">
+    <div><small>Monitor</small><b>24 polegadas, 180 Hz</b></div>
+    <div><small>Mouse</small><b>Logitech G PRO X Superlight</b></div>
+    <div><small>Headset</small><b>HyperX Cloud II</b></div>
+    <div><small>Processador</small><b>Intel Core i5-11400</b></div>
+    <div><small>Placa de vídeo</small><b>AMD Radeon RX 6600 XT</b></div>
+    <div><small>Memória RAM</small><b>16 GB</b></div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <h2>Quer jogar junto?</h2>
+  <div class="socials">
+  <p>Discord<br><strong>sjvcw.</strong></p>
+  <p>YouTube<br><a href="https://www.youtube.com/@sjvcw" target="_blank" rel="noopener"><strong>@sjvcw</strong></a></p>
+  <p>Twitch<br><a href="https://www.twitch.tv/aleeerj" target="_blank" rel="noopener"><strong>Aleeerj</strong></a></p>
+  <p>Instagram<br><a href="https://www.instagram.com/alexandresalvioli_" target="_blank" rel="noopener"><strong>@alexandresalvioli_</strong></a></p>
+  </div>
+</section>
+
+<footer><p class="mail">Entre em contato: <a href="mailto:alexandresalvioli8@gmail.com">alexandresalvioli8@gmail.com</a></p>Feito por alee</footer>
+<i class="streak sl"></i><i class="streak sr"></i>
+
+<script>
+(function(){
+  var hero=document.getElementById('topo'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tx=50,ty=45,cx=50,cy=45,touched=false,t0=performance.now();
+  function set(){hero.style.setProperty('--x',cx+'%');hero.style.setProperty('--y',cy+'%')}
+  if(reduce){set();return}
+  function pos(e){
+    var r=hero.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+    tx=(p.clientX-r.left)/r.width*100;ty=(p.clientY-r.top)/r.height*100;touched=true;
+  }
+  hero.addEventListener('pointermove',pos);
+  hero.addEventListener('touchmove',pos,{passive:true});
+  hero.addEventListener('pointerleave',function(){touched=false;t0=performance.now()});
+  function loop(now){
+    if(!touched){
+      var t=(now-t0)/1000;
+      tx=50+Math.sin(t*.55)*38;
+      ty=60+Math.sin(t*.9)*14;
+    }
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;set();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var root=document.documentElement,hero=document.getElementById('topo'),busy=false;
+  function onScroll(){
+    if(busy)return;busy=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY;
+      
+      busy=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  var items=document.querySelectorAll('section h2,.games li,.setup div,.contact a,.contact p');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    });
+  },{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el,i){
+    el.classList.add('rv');
+    el.style.setProperty('--d',(el.matches('.games li')?(i%5)*0.08:0)+'s');
+    io.observe(el);
+  });
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var L=document.querySelector('.sl'),R=document.querySelector('.sr');
+  var last=scrollY,vel=0,running=false;
+  function tick(){
+    var y=scrollY,dy=y-last;last=y;
+    vel+=(dy-vel)*.2;
+    var a=Math.abs(vel),max=document.documentElement.scrollHeight-innerHeight||1;
+    var p=Math.min(Math.max(y/max,0),1),h=innerHeight*.3;
+    var top=p*(innerHeight-h),sc=1+Math.min(a,70)/14,op=Math.min(a/20,1)*.9;
+    [L,R].forEach(function(el){el.style.opacity=op;el.style.transform='translateY('+top+'px) scaleY('+sc+')'});
+    if(a>.3||dy!==0)requestAnimationFrame(tick);
+    else{running=false;L.style.opacity=0;R.style.opacity=0}
+  }
+  addEventListener('scroll',function(){
+    if(!running){running=true;last=scrollY;requestAnimationFrame(tick)}
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
